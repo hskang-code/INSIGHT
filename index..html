@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI가 인용하고 싶은 기업이 되려면</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --hero-bg: #1a1a1a;
+    --accent-red: #c8102e;
+    --accent-red-dark: #a00d24;
+    --body-bg: #faf9f7;
+    --text-primary: #1a1a1a;
+    --text-secondary: #4a4a4a;
+    --text-light: #f5f5f0;
+    --pull-quote-bg: #f0ede8;
+    --divider: #d4cfc7;
+    --section-dark: #2c2c2c;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--body-bg);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .page {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: white;
+    box-shadow: 0 0 60px rgba(0,0,0,0.08);
+  }
+
+  /* === CATEGORY TAG === */
+  .category-tag {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0;
+  }
+  .category-tag .tag-stack {
+    text-align: right;
+  }
+  .category-tag .tag-line {
+    display: block;
+    padding: 6px 20px;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+  .category-tag .tag-line.primary {
+    background: var(--hero-bg);
+    color: var(--text-light);
+  }
+  .category-tag .tag-line.primary span {
+    color: var(--accent-red);
+  }
+  .category-tag .tag-line.secondary {
+    background: var(--accent-red);
+    color: white;
+  }
+
+  /* === HERO === */
+  .hero {
+    background: var(--hero-bg);
+    padding: 80px 70px 70px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(135deg, transparent 0%, rgba(200,16,46,0.03) 100%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: var(--accent-red);
+    text-transform: uppercase;
+    margin-bottom: 40px;
+  }
+
+  .hero-title {
+    position: relative;
+    z-index: 1;
+  }
+  .hero-title .title-sub {
+    font-family: 'Noto Serif KR', serif;
+    font-weight: 400;
+    font-size: 22px;
+    color: #b0aba3;
+    line-height: 1.6;
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+  }
+  .hero-title .title-main {
+    font-family: 'Playfair Display', 'Noto Serif KR', serif;
+    font-weight: 900;
+    font-size: 56px;
+    line-height: 1.15;
+    color: var(--text-light);
+    letter-spacing: -0.03em;
+    max-width: 700px;
+  }
+  .hero-title .title-main .em-red {
+    color: var(--accent-red);
+    font-style: italic;
+  }
+  .hero-title .title-main .em-thin {
+    font-weight: 400;
+    font-style: italic;
+    color: #b0aba3;
+  }
+
+  .hero-author-block {
+    margin-top: 50px;
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-author-block .author-divider {
+    width: 50px;
+    height: 2px;
+    background: var(--accent-red);
+    margin-top: 10px;
+    flex-shrink: 0;
+  }
+  .hero-author-block .author-info {
+    font-family: 'Noto Sans KR', sans-serif;
+  }
+  .hero-author-block .author-name {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text-light);
+    letter-spacing: 1px;
+  }
+  .hero-author-block .author-title {
+    font-weight: 300;
+    font-size: 13px;
+    color: #8a8580;
+    margin-top: 4px;
+    line-height: 1.6;
+  }
+
+  /* === CONTENT BODY === */
+  .content-body {
+    padding: 60px 70px;
+  }
+
+  .lead-paragraph {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 19px;
+    line-height: 1.9;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    margin-bottom: 40px;
+    max-width: 900px;
+  }
+  .lead-paragraph strong {
+    font-weight: 700;
+    color: var(--accent-red-dark);
+  }
+
+  .two-col {
+    columns: 2;
+    column-gap: 50px;
+    font-family: 'Noto Serif KR', serif;
+    font-size: 15.5px;
+    line-height: 1.85;
+    color: var(--text-secondary);
+    letter-spacing: -0.01em;
+  }
+  .two-col p {
+    margin-bottom: 18px;
+    text-align: justify;
+    word-break: keep-all;
+    break-inside: avoid;
+  }
+
+  .section-header {
+    column-span: all;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 900;
+    font-size: 24px;
+    color: var(--text-primary);
+    margin-top: 48px;
+    margin-bottom: 20px;
+    padding-top: 36px;
+    border-top: 3px solid var(--text-primary);
+    letter-spacing: -0.03em;
+    line-height: 1.4;
+    break-after: avoid;
+  }
+  .section-header:first-of-type {
+    margin-top: 0;
+  }
+  .section-header .header-accent {
+    color: var(--accent-red);
+  }
+
+  .sub-header {
+    column-span: all;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text-primary);
+    margin-top: 24px;
+    margin-bottom: 8px;
+    break-after: avoid;
+  }
+
+  /* === PULL QUOTE === */
+  .pull-quote-container {
+    background: var(--hero-bg);
+    padding: 60px 70px;
+    position: relative;
+    overflow: hidden;
+  }
+  .pull-quote-container::before {
+    content: '\201C';
+    position: absolute;
+    top: -20px;
+    left: 30px;
+    font-family: 'Playfair Display', serif;
+    font-size: 200px;
+    color: rgba(200,16,46,0.15);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .pull-quote-text {
+    font-family: 'Noto Serif KR', serif;
+    font-weight: 600;
+    font-size: 26px;
+    line-height: 1.7;
+    color: var(--text-light);
+    max-width: 850px;
+    position: relative;
+    z-index: 1;
+    letter-spacing: -0.02em;
+  }
+  .pull-quote-text .pq-highlight {
+    color: var(--accent-red);
+  }
+
+  /* === DATA CALLOUT === */
+  .data-callout {
+    background: var(--pull-quote-bg);
+    padding: 50px 70px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 40px;
+  }
+  .data-item {
+    text-align: center;
+  }
+  .data-number {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 52px;
+    color: var(--accent-red);
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+  .data-unit {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: 28px;
+    color: var(--accent-red);
+  }
+  .data-label {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 400;
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-top: 8px;
+  }
+  .data-source {
+    grid-column: 1 / -1;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 11px;
+    color: #999;
+    text-align: right;
+    margin-top: -10px;
+  }
+
+  /* === COMPARISON BOX === */
+  .comparison-box {
+    background: var(--section-dark);
+    padding: 50px 70px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 30px;
+    align-items: center;
+  }
+  .compare-side {
+    text-align: center;
+    padding: 20px;
+  }
+  .compare-label {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent-red);
+    margin-bottom: 16px;
+  }
+  .compare-text {
+    font-family: 'Noto Serif KR', serif;
+    font-weight: 400;
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--text-light);
+    word-break: keep-all;
+  }
+  .compare-divider {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 300;
+    color: #555;
+  }
+
+  /* === PRACTICAL SECTION === */
+  .practical-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .practical-item {
+    padding: 40px;
+    border-bottom: 1px solid var(--divider);
+    border-right: 1px solid var(--divider);
+  }
+  .practical-item:nth-child(even) {
+    border-right: none;
+  }
+  .practical-item:nth-last-child(-n+2) {
+    border-bottom: none;
+  }
+  .practical-num {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 36px;
+    color: var(--accent-red);
+    margin-bottom: 12px;
+    line-height: 1;
+  }
+  .practical-title {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+    letter-spacing: -0.02em;
+  }
+  .practical-desc {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    word-break: keep-all;
+  }
+
+  /* === CLOSING === */
+  .closing {
+    padding: 60px 70px;
+  }
+  .closing-text {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 17px;
+    line-height: 1.9;
+    color: var(--text-primary);
+    max-width: 900px;
+    letter-spacing: -0.01em;
+  }
+  .closing-text p {
+    margin-bottom: 18px;
+  }
+
+  /* === AUTHOR BIO === */
+  .author-bio {
+    border-top: 2px solid var(--text-primary);
+    margin: 0 70px;
+    padding: 30px 0 50px;
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+  }
+  .author-bio .bio-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--accent-red);
+    border-radius: 50%;
+    margin-top: 8px;
+    flex-shrink: 0;
+  }
+  .author-bio-text {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--text-secondary);
+  }
+  .author-bio-text strong {
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  /* === FOOTER === */
+  .page-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 70px;
+    border-top: 1px solid var(--divider);
+  }
+  .footer-pub {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #aaa;
+    text-transform: uppercase;
+  }
+  .footer-page {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    color: #aaa;
+  }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 800px) {
+    .hero { padding: 50px 30px 40px; }
+    .hero-title .title-main { font-size: 34px; }
+    .hero-title .title-sub { font-size: 17px; }
+    .content-body { padding: 40px 30px; }
+    .two-col { columns: 1; }
+    .pull-quote-container { padding: 40px 30px; }
+    .pull-quote-text { font-size: 20px; }
+    .data-callout { grid-template-columns: 1fr; padding: 40px 30px; }
+    .comparison-box { grid-template-columns: 1fr; padding: 40px 30px; }
+    .compare-divider { transform: rotate(90deg); }
+    .practical-grid { grid-template-columns: 1fr; }
+    .practical-item { border-right: none !important; }
+    .closing { padding: 40px 30px; }
+    .author-bio { margin: 0 30px; }
+    .page-footer { padding: 16px 30px; }
+    .section-header { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- CATEGORY TAG -->
+  <div class="category-tag">
+    <div class="tag-stack">
+      <span class="tag-line primary">STRATEGIC <span>INSIGHT</span></span>
+      <span class="tag-line secondary">GEO &amp; CORPORATE COMMUNICATIONS</span>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-eyebrow">Opinion · 기업 커뮤니케이션</div>
+    <div class="hero-title">
+      <div class="title-sub">GEO 시대, 기업 커뮤니케이션의 패러다임 전환</div>
+      <h1 class="title-main">
+        AI가 <span class="em-red">인용하고 싶은</span><br>기업이 <span class="em-thin">되려면</span>
+      </h1>
+    </div>
+    <div class="hero-author-block">
+      <div class="author-divider"></div>
+      <div class="author-info">
+        <div class="author-name">강함수 (HS Kang)</div>
+        <div class="author-title">에스코토스컨설팅 대표 · 전략 커뮤니케이션 컨설턴트</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEAD -->
+  <div class="content-body">
+    <p class="lead-paragraph">
+      기업 커뮤니케이션의 핵심 질문이 바뀌고 있다. 오랫동안 우리는 '어떤 매체에, 얼마나 자주 노출할 것인가'를 물었다. 그러나 AI가 정보 유통의 주요 경로로 부상한 지금, 질문은 달라져야 한다. <strong>'AI가 인용하고 싶은 정보를 어떻게 설계할 것인가.'</strong> 이것이 GEO(Generative Engine Optimization) 시대가 기업 커뮤니케이션에 던지는 본질적 과제다.
+    </p>
+
+    <!-- SECTION 1 -->
+    <div class="two-col">
+      <h2 class="section-header">검색에서 생성으로<br><span class="header-accent">정보 유통 구조의 근본적 변화</span></h2>
+
+      <p>전통적 검색 환경에서 기업 정보는 '목록'으로 제시됐다. 사용자가 키워드를 입력하면 관련 링크가 나열되고, 사용자가 직접 클릭하고 읽고 판단했다. 이 구조에서 기업의 과제는 명확했다. 검색 결과 상위에 자사 콘텐츠를 올려놓는 것, 즉 SEO(Search Engine Optimization)였다.</p>
+
+      <p>그러나 ChatGPT, Gemini, Perplexity 같은 AI 엔진은 작동 방식이 근본적으로 다르다. 이들은 링크 목록을 제시하는 대신, 여러 출처의 정보를 종합·판단해 하나의 '답변'을 생성한다. 사용자는 더 이상 열 개의 링크를 비교하지 않는다. AI가 구성한 단일 답변을 신뢰하고 수용한다. 정보의 최종 편집권이 미디어에서 AI 엔진으로 이동한 것이다.</p>
+
+      <p>이 변화가 기업 커뮤니케이션에 주는 충격은 단순한 채널 추가가 아니다. 정보가 소비되는 방식 자체의 전환이며, 그에 따라 기업이 정보를 설계하는 방식도 전환되어야 한다.</p>
+
+      <h2 class="section-header">GEO: SEO의 연장이 아닌<br><span class="header-accent">커뮤니케이션 전략의 재구성</span></h2>
+
+      <p>GEO를 단순히 'AI 버전의 SEO'로 이해하는 것은 위험한 축소다. SEO가 검색 알고리즘의 기술적 특성에 맞춰 콘텐츠를 최적화하는 기법이었다면, GEO는 AI 엔진이 기업 정보를 어떻게 이해하고, 선별하고, 재구성하는지를 파악해 기업 내러티브 전체를 재설계하는 전략적 작업이다.</p>
+
+      <p>차이는 구체적이다. SEO에서 핵심 지표는 검색 순위와 클릭률이었다. GEO에서 핵심 지표는 AI 인용률(Citation Rate)과 답변 내 포지셔닝이다. 검색 결과 1페이지에 오르는 것과, AI의 답변 속에서 신뢰할 수 있는 근거로 인용되는 것은 전혀 다른 차원의 과제다.</p>
+
+      <p>AI 엔진은 정보를 인용할 때 나름의 기준을 적용한다. 출처의 권위성, 정보의 구조적 명확성, 사실 검증 가능성, 그리고 다른 출처와의 의미적 일관성이 그것이다. 이는 단순히 키워드를 맞추거나 메타태그를 최적화하는 것과는 질적으로 다른 문제다.</p>
+    </div>
+  </div>
+
+  <!-- PULL QUOTE 1 -->
+  <div class="pull-quote-container">
+    <p class="pull-quote-text">
+      AI는 매개자이면서 동시에 편집자이며, 어떤 의미에서는 <span class="pq-highlight">가장 까다로운 독자</span>이기도 하다. 기업이 생산한 정보를 수동적으로 전달하는 것이 아니라, 자체적인 판단 기준을 갖고 선별·재구성·인용하기 때문이다.
+    </p>
+  </div>
+
+  <!-- SECTION: AI AS STAKEHOLDER -->
+  <div class="content-body">
+    <div class="two-col">
+      <h2 class="section-header">AI를 <span class="header-accent">이해관계자</span>로 인식하라</h2>
+
+      <p>GEO는 기업 커뮤니케이션에 근본적 관점 전환을 요구한다 — AI를 또 하나의 이해관계자(stakeholder)로 인식하고, 그에 맞게 기업 내러티브를 재설계하는 것이다.</p>
+
+      <p>전통적 이해관계자 이론에서 미디어는 '매개자(intermediary)'였다. 기업이 메시지를 설계하면 미디어가 전달하고, 공중이 수용하는 선형적 구조다. 그런데 AI 엔진은 단순한 매개자가 아니다. 이는 기업 커뮤니케이션 실무에 세 가지 구체적 전환을 요구한다.</p>
+
+      <p><strong>첫째, 노출 빈도에서 인용 적합성으로의 전환이다.</strong> 전통 PR은 기사 건수와 광고 환산 가치(AVE)를 성과 지표로 삼았다. GEO 환경에서는 AI가 해당 정보를 신뢰할 수 있는 답변의 근거로 채택하느냐가 핵심 지표가 된다. 기업은 자사 정보가 AI에 의해 얼마나 자주, 어떤 맥락에서 인용되는지를 추적하고 관리해야 한다.</p>
+
+      <p><strong>둘째, 메시지 반복에서 의미적 일관성으로의 전환이다.</strong> 기업이 하나의 키 메시지를 다양한 채널에서 반복 노출하던 방식은 AI 환경에서 오히려 한계를 드러낸다. AI 엔진은 다양한 출처에서 의미의 일관성을 교차 확인한다. 동일한 문장의 기계적 반복보다, 서로 다른 맥락과 출처에서 일관된 내러티브가 유기적으로 뒷받침되는 구조가 더 높은 인용 확률을 만든다.</p>
+
+      <p><strong>셋째, 위기 대응의 시간축이 근본적으로 달라진다.</strong> 전통 미디어 환경에서 위기 보도는 시간이 지나면 뉴스 사이클에서 밀려났다. 그러나 AI 엔진은 과거 정보를 현재 답변에 지속적으로 소환한다. 3년 전의 위기 사안이 오늘의 AI 답변에서 기업 평판의 핵심 근거로 재등장할 수 있다. 위기 커뮤니케이션에서 '사후 내러티브 복원'의 전략적 중요성이 과거와는 비교할 수 없이 커진 이유다.</p>
+    </div>
+  </div>
+
+  <!-- DATA CALLOUT -->
+  <div class="data-callout">
+    <div class="data-item">
+      <div class="data-number">42<span class="data-unit">%</span></div>
+      <div class="data-label">브랜드 리서치에<br>ChatGPT를 활용하는 소비자</div>
+    </div>
+    <div class="data-item">
+      <div class="data-number">78<span class="data-unit">%</span></div>
+      <div class="data-label">제품 리서치에 AI를<br>한 번 이상 사용한 소비자</div>
+    </div>
+    <div class="data-item">
+      <div class="data-number">2<span class="data-unit">%</span></div>
+      <div class="data-label">AI 추천만으로 검증 없이<br>바로 구매하겠다는 소비자</div>
+    </div>
+    <div class="data-source">출처: Idea Grove (2026), Bluestone PIM (2026)</div>
+  </div>
+
+  <!-- SECTION: EMPIRICAL DATA -->
+  <div class="content-body">
+    <div class="two-col">
+      <h2 class="section-header">소비자는 이미 AI에게 묻고 있다<br><span class="header-accent">실증 데이터가 말하는 것</span></h2>
+
+      <p>이러한 논의가 이론적 전망에 그치는 것은 아닌지 물을 수 있다. AI를 통해 얻은 기업·브랜드 정보가 실제로 소비자 인식과 행동에 영향을 미치고 있는가? 최근의 실증 데이터는 그렇다고 답한다.</p>
+
+      <p>미국 소비자 1,000명을 대상으로 한 Idea Grove의 2026년 조사에 따르면, 소비자의 42%가 브랜드 리서치에 ChatGPT를, 38%가 Google Gemini를 활용하고 있다. Bluestone PIM의 2026년 3월 조사에서는 소비자의 78%가 제품 리서치에 AI를 한 번 이상 사용한 경험이 있다고 응답했다. AI가 브랜드 발견의 주요 경로로 자리잡고 있다는 뜻이다.</p>
+
+      <p>그러나 여기서 주목해야 할 것은 뉘앙스다. 같은 Idea Grove 조사에서, AI가 추천한 브랜드를 검증 없이 바로 구매하겠다는 소비자는 단 2%에 불과했다. 98%는 리뷰, 검색, 기업 웹사이트 등을 통해 추가 확인을 거친다. AI 추천을 완전히 신뢰한다는 응답도 15%에 그쳤다. 더 흥미로운 데이터가 있다. AI가 동일하게 추천한 두 브랜드 중에서도, 언론 보도가 있는 브랜드를 선택하겠다는 응답이 69%에 달했다.</p>
+
+      <p>이 데이터가 시사하는 바는 명확하다. AI는 소비자의 구매 여정에서 '발견(discovery)'의 관문을 이미 바꾸고 있다. 그러나 '결정(decision)'은 여전히 전통적 신뢰 신호 — 리뷰, 언론 보도, 검색 가시성 — 에 의존한다.</p>
+
+      <p>이 구조는 기업 커뮤니케이션 관점에서 두 가지를 동시에 의미한다. 첫째, AI가 브랜드를 어떻게 소개하느냐가 전체 여정의 출발점을 결정한다. 둘째, AI가 인용하는 근거의 품질 — 언론 보도, 전문가 분석, 권위 있는 출처 — 이 최종 신뢰를 좌우한다. AI 가시성과 전통적 평판 관리는 대체 관계가 아니라 상호 강화 관계인 것이다.</p>
+    </div>
+  </div>
+
+  <!-- COMPARISON BOX -->
+  <div class="comparison-box">
+    <div class="compare-side">
+      <div class="compare-label">마케팅 관점의 GEO</div>
+      <div class="compare-text">"AI가 우리 <em>제품</em>을<br>추천하게 하라"</div>
+      <div class="compare-label" style="margin-top:20px; color:#777;">전환율(Conversion)의 문제</div>
+    </div>
+    <div class="compare-divider">vs.</div>
+    <div class="compare-side">
+      <div class="compare-label">커뮤니케이션 관점의 GEO</div>
+      <div class="compare-text">"AI가 우리 <em>기업</em>을 어떻게<br>설명하는가를 관리하라"</div>
+      <div class="compare-label" style="margin-top:20px; color:#777;">평판(Reputation)의 문제</div>
+    </div>
+  </div>
+
+  <!-- SECTION: CRITICISM -->
+  <div class="content-body">
+    <div class="two-col">
+      <h2 class="section-header">GEO는 마케팅 기법에 불과한가<br><span class="header-accent">비판에 대한 응답</span></h2>
+
+      <p>여기서 한 가지 비판을 정면으로 다룰 필요가 있다. GEO는 결국 마케팅 용어일 뿐이며, 검색 분석은 마케팅 전환율을 높이기 위한 도구에 불과하지 않느냐는 지적이다. 이 비판에는 일리가 있다.</p>
+
+      <p>실제로 현재 시장에서 GEO는 대부분 'AI 추천에 우리 제품을 올리자'는 마케팅 목적으로 활용되고 있다. 학계에서도 이 점을 경계한다. TechRxiv에 발표된 포지션 페이퍼는 GEO가 LLM 기반 검색을 새로운 광고 표면(advertising surface)으로 전환시키고 있다고 비판하며, 상업적 GEO 서비스 제공자들이 가시성 추적과 AI 맞춤 콘텐츠 생성을 결합해 고권위 웹사이트에 전략적으로 배포하는 방식을 문서화하고 있다. 본질적으로, SEO 산업이 걸어왔던 상업화의 경로를 GEO가 반복하고 있다는 것이다.</p>
+
+      <p>그러나 이 비판이 타당한 영역과, 기업 커뮤니케이션이 다루어야 할 영역은 질적으로 다르다. ChatGPT에 "A 기업의 ESG 경영 실적은?"이라고 물었을 때 돌아오는 답변은 제품 구매와 직접 관련이 없다. 그러나 그 답변은 투자자의 판단, 채용 후보자의 인식, 규제 기관의 시선, 파트너사의 협업 의지에 영향을 미친다. 이것은 마케팅 퍼널의 문제가 아니라, 다중 이해관계자 앞에서의 기업 평판 관리 문제다.</p>
+
+      <p>GEO는 단순히 순위 경쟁이 아니다. 신뢰를 높이고 전략적 비즈니스 목표를 증폭하는 브랜드 인식 형성 과정으로 이해해야 한다. PR 주도의 언론 보도가 사람뿐 아니라 AI의 학습 모델에도 동시에 영향을 미치는 것이다.</p>
+
+      <p>따라서 GEO가 마케팅 기법이냐는 질문에 대한 답은 이렇다. 마케팅으로서의 GEO는 이미 존재하고, 그 한계도 명확하다. 그러나 기업 커뮤니케이션은 이 변화를 마케팅의 프레임이 아닌, 이해관계자 관리와 평판 전략의 프레임으로 읽어야 한다. AI가 기업에 대해 생성하는 답변의 정확성, 맥락, 톤을 관리하는 것은 검색 최적화가 아니라, 전통적 의미에서의 기업 커뮤니케이션 본연의 과제이기 때문이다.</p>
+    </div>
+  </div>
+
+  <!-- PULL QUOTE 2 -->
+  <div class="pull-quote-container">
+    <p class="pull-quote-text">
+      AI가 기업에 대해 생성하는 답변의 정확성, 맥락, 톤을 관리하는 것은 검색 최적화가 아니라, 전통적 의미에서의 <span class="pq-highlight">기업 커뮤니케이션 본연의 과제</span>이기 때문이다.
+    </p>
+  </div>
+
+  <!-- PRACTICAL GRID -->
+  <div class="content-body" style="padding-bottom:0;">
+    <h2 class="section-header" style="border-top:none; padding-top:0; margin-top:0;">실무적 시사점<br><span class="header-accent">무엇을 해야 하는가</span></h2>
+  </div>
+
+  <div class="practical-grid">
+    <div class="practical-item">
+      <div class="practical-num">01</div>
+      <div class="practical-title">AI 레퓨테이션 모니터링 체계의 구축</div>
+      <div class="practical-desc">주요 AI 엔진(ChatGPT, Gemini, Perplexity 등)에 자사 브랜드 관련 질의를 정기적으로 수행하고, AI가 자사를 어떻게 설명하고 인용하는지를 체계적으로 추적해야 한다. 이는 기존의 미디어 모니터링과 병행되어야 할 새로운 평판 관리 영역이다.</div>
+    </div>
+    <div class="practical-item">
+      <div class="practical-num">02</div>
+      <div class="practical-title">내러티브 아키텍처의 재설계</div>
+      <div class="practical-desc">기업의 핵심 내러티브가 다양한 출처와 맥락에서 일관되게 뒷받침될 수 있도록, 콘텐츠 생태계 전체를 설계해야 한다. 하나의 보도자료가 아니라, 기업 웹사이트·뉴스룸·업계 보고서·인터뷰·기고문 등이 유기적으로 연결된 내러티브 구조를 구축하는 것이다.</div>
+    </div>
+    <div class="practical-item">
+      <div class="practical-num">03</div>
+      <div class="practical-title">AI 인용 최적화를 고려한 콘텐츠 설계</div>
+      <div class="practical-desc">정보의 구조적 명확성, 데이터 기반 근거 제시, 출처 명시, 팩트 검증 가능성 등을 갖춘 콘텐츠가 AI 인용에 유리하다. 주장만 있는 콘텐츠보다, 근거와 맥락을 함께 제시하는 콘텐츠가 AI 시대에 더 강한 영향력을 갖는다.</div>
+    </div>
+    <div class="practical-item">
+      <div class="practical-num">04</div>
+      <div class="practical-title">위기 시 AI 답변 교정 전략의 수립</div>
+      <div class="practical-desc">AI가 자사에 대해 부정확하거나 부정적인 정보를 반복 인용할 경우, 이를 의미론적으로 교정할 수 있는 전략이 필요하다. 이는 단순한 기사 삭제 요청과는 다른, 새로운 차원의 평판 복원 과제다.</div>
+    </div>
+  </div>
+
+  <!-- CLOSING -->
+  <div class="closing">
+    <h2 class="section-header">나가며</h2>
+    <div class="closing-text">
+      <p>GEO는 기술적 트렌드가 아니라, 기업 커뮤니케이션의 존재론적 질문을 다시 던지게 하는 변화다. 우리가 관리해야 할 이해관계자 목록에 AI가 추가된 것이 아니다. 이해관계자 관리의 방식 자체가 달라져야 한다는 신호다.</p>
+      <p>AI 시대의 기업 커뮤니케이션은 더 이상 '얼마나 많이 노출되었는가'로 평가받지 않을 것이다. '얼마나 정확하고 일관되게, AI가 인용할 수 있는 정보를 설계했는가'가 새로운 기준이 될 것이다. 그 전환을 준비하는 기업과 그렇지 않은 기업 사이의 평판 격차는, 생각보다 빠르게 벌어질 것이다.</p>
+    </div>
+  </div>
+
+  <!-- AUTHOR BIO -->
+  <div class="author-bio">
+    <div class="bio-dot"></div>
+    <div class="author-bio-text">
+      <strong>강함수(HS Kang)</strong>는 에스코토스컨설팅 대표로, 리서치 기반 전략 커뮤니케이션 컨설팅을 수행하고 있다. 링크드인에서 위기 커뮤니케이션 뉴스레터 'Grey Swan Letter'를 발행하며, AI 시대의 기업 평판 관리 방법론을 연구하고 있다.
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="page-footer">
+    <span class="footer-pub">scotoss consulting · strategic communications</span>
+    <span class="footer-page">2026.04.22</span>
+  </div>
+
+</div>
+
+</body>
+</html>
